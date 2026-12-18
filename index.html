@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laris Media · Uang iklan pulang membawa pembeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070E;--ink:#0B1020;--panel:#0F1529;--line:#1D2642;--text:#F2F5FF;--muted:#98A3C2;
+--meta:#5B8CFF;--tiktok:#22E3C4;--shopee:#FF7A3D;--kol:#FFC94A;--wa:#25D366}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,sans-serif;margin:0;letter-spacing:-0.025em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tiktok);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(5,7,14,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Unbounded;font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:6px;background:conic-gradient(var(--meta),var(--tiktok),var(--shopee),var(--meta))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px Manrope;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#03200E}
+.btn-wa:hover{box-shadow:0 14px 34px rgba(37,211,102,.35)}
+.btn-main{background:var(--text);color:var(--bg)}
+.btn-line{background:transparent;color:var(--text);border:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;padding:120px 0 60px;display:flex;align-items:center;overflow:hidden}
+#flow{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(15,21,41,.7);color:var(--muted);font-size:14px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--wa);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}80%,100%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}
+.hero h1{font-size:clamp(38px,6.2vw,84px);line-height:1.02;font-weight:800;margin:26px 0 24px;max-width:900px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--meta),var(--tiktok) 50%,var(--kol));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:600px;margin:0 0 34px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:44px;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+section{padding:100px 0}
+.kicker{color:var(--tiktok);font-weight:700;font-size:15px;margin:0 0 14px}
+.title{font-size:clamp(30px,4.2vw,52px);line-height:1.08;font-weight:800;max-width:820px}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin:18px 0 0}
+
+/* generator */
+.gen{display:grid;grid-template-columns:420px 1fr;gap:24px;margin-top:48px;align-items:start}
+.panel{background:linear-gradient(180deg,#111938,#0B1126);border:1px solid var(--line);border-radius:24px;padding:26px}
+.q{margin-bottom:26px}
+.q:last-child{margin-bottom:0}
+.q h3{font-family:Manrope;font-size:15px;font-weight:700;letter-spacing:0;margin:0 0 12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#0A0F22;color:var(--text);font:600 15px Manrope;cursor:pointer;transition:background .2s,border-color .2s}
+.chips button:hover{border-color:#34406a}
+.chips button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.money{font-family:Unbounded;font-size:clamp(30px,3.4vw,40px);font-weight:800;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:var(--tiktok);height:30px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+.plan{position:relative;background:#F4F6FB;color:#0B1020;border-radius:24px;padding:30px;overflow:hidden}
+.plan-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start;border-bottom:2px solid #0B1020;padding-bottom:18px;margin-bottom:22px}
+.plan-head h3{font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+.plan-head p{margin:6px 0 0;color:#4A5578;font-size:15px}
+.stamp{font-family:Unbounded;font-size:13px;font-weight:700;border:2px solid #0B1020;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.alloc{display:grid;gap:14px;margin-bottom:26px}
+.a-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.a-top span:last-child{font-family:Unbounded;font-size:17px}
+.meter{height:12px;border-radius:99px;background:#DFE4F0;overflow:hidden;margin:7px 0 4px}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.a-note{font-size:14px;color:#4A5578;margin:0}
+.gantt{border:1px solid #CBD3E6;border-radius:14px;padding:14px;overflow-x:auto}
+.g-grid{min-width:460px;display:grid;grid-template-columns:110px repeat(4,1fr);row-gap:8px;align-items:center;font-size:14px}
+.g-grid .h{color:#4A5578;font-size:13px;font-weight:600;padding-bottom:6px;border-bottom:1px solid #CBD3E6}
+.g-bar{height:24px;border-radius:7px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.box{background:#fff;border:1px solid #DCE2F0;border-radius:14px;padding:16px}
+.box h4{margin:0 0 8px;font-size:14px;color:#4A5578}
+.box p,.box li{margin:0;font-size:15px}
+.box ul{margin:0;padding-left:18px}
+.ad{font-weight:700;font-size:16px;line-height:1.4}
+.plan-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.plan-cta small{color:#4A5578;font-size:14px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.s{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.s.hot{background:linear-gradient(160deg,#16306b,#0F1529 60%);border-color:#2b4a9a}
+.s .p{font-family:Unbounded;font-size:32px;font-weight:800}
+.s .p small{font-family:Manrope;font-size:15px;color:var(--muted);font-weight:500}
+.s ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.tag{align-self:flex-start;background:var(--kol);color:#2A1C00;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+
+/* proof */
+.proof{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.big div{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel)}
+.big b{display:block;font-family:Unbounded;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.05}
+.big span{color:var(--muted);font-size:14px}
+.brands{grid-column:span 2;display:flex;flex-wrap:wrap;gap:8px}
+.brands span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+
+.final{border-radius:32px;padding:70px 32px;text-align:center;background:radial-gradient(60% 80% at 15% 0%,rgba(91,140,255,.4),transparent),radial-gradient(60% 80% at 90% 100%,rgba(34,227,196,.3),transparent),var(--panel);border:1px solid var(--line)}
+.final h2{font-size:clamp(30px,5vw,58px);line-height:1.05;font-weight:800;margin:0 auto 16px;max-width:820px}
+.final p{color:var(--muted);margin:0 auto 30px;max-width:520px}
+footer{text-align:center;color:#5C6785;font-size:14px;padding:30px 0 90px}
+.float{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 32px rgba(37,211,102,.45)}
+.float svg{width:30px;height:30px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){.gen,.proof{grid-template-columns:1fr}.svc{grid-template-columns:1fr}nav .btn{display:none}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.plan{padding:22px}.panel{padding:20px}.final{padding:52px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.vs{display:grid;gap:14px}
+.vs .side{border-radius:20px;padding:22px;border:1px solid var(--line)}
+.vs .bad{background:#140F17;border-color:#3a2030}
+.vs .good{background:#0D1F22;border-color:#1f5a52}
+.vs h3{font-family:Manrope;font-size:16px;font-weight:800;letter-spacing:0;margin:0 0 10px}
+.vs .bad h3{color:#FF8A8A}.vs .good h3{color:var(--tiktok)}
+.vs ul{margin:0;padding-left:20px;font-size:16px}
+.vs li{margin:4px 0}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pain{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;font-size:18px;font-weight:600;line-height:1.45}
+.pain span{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:10px}
+.weeks-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.weeks-list li{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid #DCE2F0;border-radius:12px;padding:12px 14px;font-size:15px}
+.weeks-list b{font-weight:800}
+.ch-ex{font-size:13px;color:#4A5578;font-weight:500}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.pains{grid-template-columns:1fr}}
+
+/* phones */
+.stage{position:relative;height:560px}
+.stage::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.35),rgba(34,227,196,.15) 45%,transparent 70%);filter:blur(30px)}
+.phone{position:absolute;width:230px;height:470px;border-radius:38px;background:#0A0E1A;border:8px solid #1B2236;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px #2a3352;overflow:hidden}
+.phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#000;z-index:3}
+.p1{left:0;top:70px;transform:rotate(-7deg)}
+.p2{left:50%;top:0;margin-left:-115px;z-index:2;width:240px;height:500px}
+.p3{right:0;top:80px;transform:rotate(7deg)}
+.scr{position:absolute;inset:0;padding:36px 12px 12px;display:flex;flex-direction:column;gap:10px;font-size:12px;color:#fff}
+/* ad feed */
+.feed-top{display:flex;align-items:center;gap:8px}
+.av{width:30px;height:30px;border-radius:50%;flex:none}
+.feed-top b{font-size:12px;display:block}
+.feed-top small{font-size:10px;color:#9aa3bd}
+.adimg{height:190px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(160deg,#FFB86B,#FF7A3D 55%,#C2410C)}
+.adimg .plate{position:absolute;left:50%;top:52%;width:120px;height:120px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#FFF4DE,#F5D19B 55%,#D9A35C);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.adimg .plate::after{content:"";position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#8B3A1A,#5E2410)}
+.adimg .tagl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.45);border-radius:8px;padding:4px 8px;font-weight:700;font-size:11px}
+.cta-bar{display:flex;justify-content:space-between;align-items:center;background:#1C2440;border-radius:10px;padding:9px 10px;font-weight:700}
+.cta-bar span:last-child{background:#5B8CFF;border-radius:6px;padding:4px 8px;font-size:11px}
+.likes{color:#9aa3bd;font-size:11px}
+/* chat */
+.chat-head{display:flex;align-items:center;gap:8px;background:#0F2A22;margin:-36px -12px 0;padding:38px 12px 10px}
+.chat-head b{font-size:13px}.chat-head small{display:block;font-size:10px;color:#8fe3b0}
+.msgs{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.m{max-width:82%;padding:8px 10px;border-radius:12px;line-height:1.35;font-size:12px;opacity:0;animation:pop 9s infinite}
+.m.in{background:#1C2440;align-self:flex-start;border-top-left-radius:4px}
+.m.out{background:#1E6B4A;align-self:flex-end;border-top-right-radius:4px}
+.m small{display:block;font-size:9px;color:#9aa3bd;text-align:right;margin-top:2px}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.notif{position:absolute;left:10px;right:10px;bottom:14px;background:#25D366;color:#03200E;border-radius:14px;padding:10px 12px;font-weight:800;font-size:12px;opacity:0;animation:pop 9s infinite;animation-delay:4.6s}
+/* shop */
+.search{background:#1C2440;border-radius:10px;padding:9px 10px;color:#9aa3bd}
+.prod{display:grid;grid-template-columns:70px 1fr;gap:10px;background:#141B31;border-radius:12px;padding:8px;align-items:center}
+.prod .thumb{height:70px;border-radius:10px}
+.prod b{display:block;font-size:12px}
+.prod .pr{color:#FF7A3D;font-weight:800}
+.prod small{color:#9aa3bd;font-size:10px}
+.ad-badge{display:inline-block;background:#FF7A3D;color:#2a0e00;font-weight:800;font-size:9px;border-radius:4px;padding:1px 5px;margin-bottom:3px}
+.illus{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:12px;color:#5C6785}
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.journey::before{content:"";position:absolute;top:44px;left:12%;right:12%;height:3px;background:linear-gradient(90deg,var(--meta),var(--tiktok),var(--wa),var(--kol));border-radius:3px}
+.jstep{text-align:center;padding:0 12px;position:relative}
+.jicon{width:90px;height:90px;border-radius:26px;margin:0 auto 18px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);position:relative;z-index:1;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.jicon svg{width:40px;height:40px}
+.jstep h3{font-family:Manrope;font-weight:800;font-size:19px;letter-spacing:0;margin:0 0 6px}
+.jstep p{color:var(--muted);font-size:15px;margin:0}
+.trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 34px;padding:26px 0;border-block:1px solid var(--line);margin-top:10px}
+.trust small{width:100%;text-align:center;color:var(--muted);font-size:14px}
+.trust span{font-family:Unbounded;font-weight:700;font-size:clamp(16px,2vw,22px);color:#7d89a8}
+@media(max-width:980px){.stage{height:520px;max-width:520px;margin:20px auto 0;width:100%}}
+@media(max-width:620px){.stage{height:420px}.phone{transform:scale(.78)!important;transform-origin:top center}.p1{left:-30px;top:60px}.p3{right:-30px;top:60px}.p2{top:0}
+.journey{grid-template-columns:1fr 1fr;row-gap:36px}.journey::before{display:none}}
+@media(prefers-reduced-motion:reduce){.m,.notif{opacity:1!important}}
+.hero3d{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:100px 0 80px;background:radial-gradient(70% 60% at 75% 45%,rgba(91,140,255,.22),transparent 60%),radial-gradient(50% 50% at 90% 90%,rgba(34,227,196,.14),transparent 60%),var(--bg)}
+#three{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.h3-inner{position:relative;z-index:2;width:100%;pointer-events:none}
+.h3-inner a,.h3-inner .eyebrow{pointer-events:auto}
+.h3-title{font-size:clamp(40px,6.6vw,92px);line-height:.98;font-weight:800;margin:24px 0 22px;max-width:760px;text-shadow:0 4px 40px rgba(5,7,14,.6)}
+.h3-title em{font-style:normal;background:linear-gradient(92deg,#FFE08A,#FFC94A 40%,#FF9A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h3-sub{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:520px;margin:0 0 32px}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:13px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint span{width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.phone-fallback{display:none}
+.no3d .phone-fallback{display:block;position:absolute;right:8%;top:50%;transform:translateY(-50%) rotate(8deg);width:240px;height:480px;border-radius:40px;border:8px solid #1B2236;background:linear-gradient(160deg,#16306b,#0F1529);box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.story{position:relative;height:420vh;padding:0}
+.story-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.story-text{position:relative;min-height:340px}
+.story-bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:34px;overflow:hidden;max-width:420px}
+.story-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--meta),var(--tiktok),var(--wa),var(--kol));border-radius:4px}
+.chapter{position:absolute;top:38px;left:0;right:0;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.chapter.on{opacity:1;transform:none}
+.ch-n{font-weight:800;font-size:16px}
+.chapter h2{font-size:clamp(30px,4.2vw,56px);line-height:1.05;font-weight:800;margin:12px 0 16px}
+.chapter p{color:var(--muted);font-size:clamp(17px,1.5vw,20px);max-width:520px;margin:0}
+.story-phone{display:flex;justify-content:center;perspective:1200px}
+.sp{position:relative;width:280px;height:570px;border-radius:44px;background:#0A0E1A;border:9px solid #1B2236;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 120px rgba(91,140,255,.18);overflow:hidden;transform:rotateY(-12deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.sp::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:80px;height:20px;border-radius:12px;background:#000;z-index:5}
+.sp-scr{position:absolute;inset:0;padding:40px 14px 14px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:#fff;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s}
+.sp-scr.on{opacity:1;transform:none}
+.sp-scr .adimg{height:220px}
+.tap{position:relative;outline:3px solid var(--tiktok);outline-offset:2px}
+.finger{position:absolute;right:20px;bottom:-26px;width:34px;height:34px;border-radius:50%;background:rgba(34,227,196,.35);border:3px solid var(--tiktok);animation:tapf 1.2s infinite}
+@keyframes tapf{0%{transform:scale(1.4);opacity:0}50%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+.mm{max-width:82%;padding:9px 11px;border-radius:13px;line-height:1.35;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.sp-scr.on .mm{opacity:1;transform:none}
+.sp-scr.on .mm:nth-child(2){transition-delay:.5s}.sp-scr.on .mm:nth-child(3){transition-delay:1s}
+.mm.in{background:#1C2440;align-self:flex-start}.mm.out{background:#1E6B4A;align-self:flex-end}
+.sold{margin-top:30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sold .check{width:74px;height:74px;border-radius:50%;background:var(--wa);color:#03200E;font-size:38px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(37,211,102,.15)}
+.sold b{font-size:20px;margin-top:10px}.sold span{color:#9aa3bd}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini-stats div{background:#141B31;border-radius:14px;padding:12px}
+.mini-stats b{display:block;font-family:Unbounded;font-size:22px}.mini-stats span{font-size:11px;color:#9aa3bd}
+.mini-chart{display:flex;align-items:flex-end;gap:8px;height:110px;background:#141B31;border-radius:14px;padding:12px}
+.mini-chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--tiktok),var(--meta))}
+.ill{color:#5C6785;font-size:11px;text-align:center}
+@media(max-width:900px){
+ .hero3d{align-items:flex-end;padding-bottom:90px;min-height:max(100svh,860px)}
+ .h3-title{font-size:clamp(38px,11vw,56px)}
+ .hero3d::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 30%,rgba(5,7,14,.85) 42%,#05070E 52%)}
+ .story-grid{grid-template-columns:1fr;gap:10px}
+ .story-phone{order:-1}
+ .sp{width:200px;height:400px;border-radius:34px;transform:none}
+ .sp-scr .adimg{height:140px}
+ .story-text{min-height:260px}
+ .chapter{top:24px}
+ .story-bar{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.chapter,.sp-scr,.mm{transition:none}.finger,.scroll-hint span::after{animation:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Laris Media</a>
+  <a class="btn btn-wa" id="navWa" href="#" target="_blank" rel="noopener">Tanya gratis</a>
+</div></nav>
+
+<header class="hero3d">
+  <canvas id="three" aria-hidden="true"></canvas>
+  <div class="phone-fallback" aria-hidden="true"></div>
+  <div class="wrap h3-inner">
+    <span class="eyebrow"><span class="live"></span>Konsultasi gratis untuk 3 usaha bulan ini</span>
+    <h1 class="h3-title">Uang iklan Anda<br><em>harus pulang</em><br>membawa pembeli.</h1>
+    <p class="h3-sub">Laris Media mengatur iklan Facebook, Instagram, TikTok dan Shopee untuk usaha kecil, supaya setiap rupiah kembali sebagai chat dan pesanan.</p>
+    <div class="row">
+      <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">Tanya gratis lewat WhatsApp</a>
+      <a class="btn btn-line" href="#cerita">Lihat caranya</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#cerita">Geser ke bawah<span></span></a>
+</header>
+
+<div class="wrap"><div class="trust"><small>Pengalaman 12 tahun mengatur iklan merek nasional</small><span>Bodrex</span><span>Hemaviton</span><span>Oskadon</span><span>Total Care</span><span>My Baby</span></div></div>
+
+<section id="cerita" class="story">
+  <div class="story-sticky">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <div class="story-bar"><i id="storyFill"></i></div>
+        <div class="chapter" data-i="0"><span class="ch-n" style="color:var(--meta)">Langkah 1</span><h2>Iklan Anda muncul di HP orang yang tepat.</h2><p>Bukan ke semua orang. Hanya ke orang di sekitar Anda yang memang mungkin membeli.</p></div>
+        <div class="chapter" data-i="1"><span class="ch-n" style="color:var(--tiktok)">Langkah 2</span><h2>Mereka tertarik, lalu menekan tombol.</h2><p>Karena gambar dan tulisan iklannya dibuat untuk membuat orang berhenti menggulir.</p></div>
+        <div class="chapter" data-i="2"><span class="ch-n" style="color:var(--wa)">Langkah 3</span><h2>Chat masuk ke WhatsApp Anda.</h2><p>Anda tinggal menjawab pertanyaan dan mencatat pesanan.</p></div>
+        <div class="chapter" data-i="3"><span class="ch-n" style="color:var(--kol)">Langkah 4</span><h2>Terjual. Dan Anda tahu iklan mana yang berhasil.</h2><p>Setiap minggu kita lihat angkanya, lalu uang dipindah ke iklan yang paling menghasilkan.</p></div>
+      </div>
+      <div class="story-phone" aria-hidden="true">
+        <div class="sp">
+          <div class="sp-scr on" data-s="0">
+            <div class="feed-top"><span class="av" style="background:linear-gradient(135deg,#FFB86B,#FF7A3D)"></span><div><b>Dapur Bu Rina</b><small>Bersponsor</small></div></div>
+            <div class="adimg"><span class="tagl">Diantar 30 menit</span><span class="plate"></span></div>
+            <div class="cta-bar"><span>Pesan lewat WhatsApp</span><span>Kirim chat</span></div>
+            <div class="likes">♥ 1.248 orang menyukai ini</div>
+          </div>
+          <div class="sp-scr" data-s="1">
+            <div class="feed-top"><span class="av" style="background:linear-gradient(135deg,#FFB86B,#FF7A3D)"></span><div><b>Dapur Bu Rina</b><small>Bersponsor</small></div></div>
+            <div class="adimg" style="filter:brightness(.6)"><span class="plate"></span></div>
+            <div class="cta-bar tap"><span>Pesan lewat WhatsApp</span><span>Kirim chat</span><i class="finger"></i></div>
+          </div>
+          <div class="sp-scr" data-s="2">
+            <div class="chat-head"><span class="av" style="background:#25D366;width:28px;height:28px"></span><div><b>Dapur Bu Rina</b><small>online</small></div></div>
+            <div class="msgs">
+              <div class="mm in">Kak, rendangnya masih ada? Saya lihat dari iklan</div>
+              <div class="mm out">Masih ada Kak 😊 Mau berapa porsi?</div>
+              <div class="mm in">3 porsi ya, kirim ke Bekasi</div>
+            </div>
+          </div>
+          <div class="sp-scr" data-s="3">
+            <div class="sold"><div class="check">✓</div><b>Pesanan masuk</b><span>3 porsi rendang · dibayar</span></div>
+            <div class="mini-stats"><div><b>+12</b><span>chat hari ini</span></div><div><b>8</b><span>pesanan</span></div></div>
+            <div class="mini-chart"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
+            <small class="ill">Ilustrasi</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="title reveal">Apakah ini yang Anda alami?</h2>
+    <div class="pains">
+      <div class="pain reveal">"Saya sudah keluar ratusan ribu untuk iklan, tapi yang beli cuma sedikit."<span>Biasanya karena iklan tampil ke orang yang salah.</span></div>
+      <div class="pain reveal">"Saya bingung harus iklan di Facebook, TikTok, atau Shopee."<span>Setiap usaha cocoknya beda. Ada caranya memilih.</span></div>
+      <div class="pain reveal">"Saya tidak tahu budget iklan yang pas berapa."<span>Terlalu kecil tidak terasa, terlalu besar sayang uangnya.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="coba" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="title reveal">Coba sendiri: berapa uang iklan Anda, dan sebaiknya dipakai untuk apa?</h2>
+    <p class="sub reveal">Pilih jawabannya, saran saya langsung muncul. Gratis, tidak perlu daftar.</p>
+    <div class="gen">
+      <div class="panel reveal">
+        <div class="q"><h3>1. Anda jualan apa?</h3>
+          <div class="chips" data-key="type">
+            <button type="button" data-v="kuliner" aria-pressed="true">Makanan &amp; minuman</button>
+            <button type="button" data-v="fashion" aria-pressed="false">Pakaian</button>
+            <button type="button" data-v="kecantikan" aria-pressed="false">Kecantikan</button>
+            <button type="button" data-v="bayi" aria-pressed="false">Perlengkapan bayi</button>
+            <button type="button" data-v="jasa" aria-pressed="false">Jasa</button>
+          </div></div>
+        <div class="q"><h3>2. Berapa uang untuk iklan per bulan?</h3>
+          <div class="money" id="moneyOut">Rp3.000.000</div>
+          <input type="range" id="budget" min="500000" max="20000000" step="250000" value="3000000" aria-label="Uang untuk iklan per bulan">
+          <div class="scale"><span>Rp500 ribu</span><span>Rp20 juta</span></div></div>
+        <div class="q"><h3>3. Yang paling Anda inginkan?</h3>
+          <div class="chips" data-key="goal">
+            <button type="button" data-v="laku" aria-pressed="true">Cepat ada yang beli</button>
+            <button type="button" data-v="kenal" aria-pressed="false">Usaha saya makin dikenal</button>
+            <button type="button" data-v="toko" aria-pressed="false">Toko Shopee saya ramai</button>
+          </div></div>
+        <div class="q"><h3>4. Pembeli Anda ada di mana?</h3>
+          <div class="chips" data-key="area">
+            <button type="button" data-v="kota" aria-pressed="true">Sekitar kota saya</button>
+            <button type="button" data-v="jabo" aria-pressed="false">Jabodetabek</button>
+            <button type="button" data-v="nasional" aria-pressed="false">Seluruh Indonesia</button>
+          </div></div>
+      </div>
+
+      <article class="plan reveal" aria-live="polite">
+        <div class="plan-head">
+          <div><h3 id="pTitle"></h3><p id="pSub"></p></div>
+          <span class="stamp">SARAN AWAL</span>
+        </div>
+        <div class="alloc" id="alloc"></div>
+        <h4 style="margin:0 0 10px;font-size:15px">Urutannya selama sebulan</h4>
+        <ol class="weeks-list" id="weeks"></ol>
+        <div class="cols">
+          <div class="box"><h4>Contoh tulisan iklannya</h4><p class="ad" id="adCopy"></p></div>
+          <div class="box"><h4>Cara tahu iklannya berhasil</h4><ul id="kpi"></ul></div>
+        </div>
+        <div class="plan-cta">
+          <a class="btn btn-wa" id="planWa" href="#" target="_blank" rel="noopener">Kirim hasil ini ke WhatsApp saya</a>
+          <small>Saya balas dan jelaskan langkah berikutnya. Gratis.</small>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="layanan" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="title reveal">Kalau mau dibantu lebih lengkap</h2>
+    <p class="sub reveal">Iklannya tetap dipasang di akun Anda sendiri. Saya yang menyiapkan rencananya dan memandu Anda.</p>
+    <div class="svc">
+      <div class="s reveal"><h3>Tulisan iklan</h3><div class="p">Rp1 juta</div>
+        <ul><li>10 tulisan iklan siap pakai</li><li>Ide foto dan video yang perlu dibuat</li><li>Panduan pasang iklan, langkah demi langkah</li></ul></div>
+      <div class="s hot reveal"><span class="tag">Paling banyak dipilih</span><h3>Rencana iklan 1 bulan</h3><div class="p">Rp1,5 juta</div>
+        <ul><li>Iklan di mana saja, dan uangnya berapa</li><li>Jadwal minggu per minggu</li><li>Jadi dalam 2 hari kerja</li></ul></div>
+      <div class="s reveal"><h3>Cek hasil iklan tiap minggu</h3><div class="p">Rp500 ribu <small>/ minggu</small></div>
+        <ul><li>Kirim foto layar hasil iklan Anda</li><li>Saya beri tahu mana yang boros</li><li>Saran untuk minggu berikutnya</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap proof">
+    <div class="reveal">
+      <h2 class="title">Siapa di balik Laris Media</h2>
+      <p class="sub">Selama 12 tahun pekerjaan saya mengatur iklan obat dan produk yang Anda kenal, seperti Bodrex, Hemaviton dan Oskadon: iklan di TV dan internet, uangnya dibagi ke mana, dan kapan harus dihentikan. Ilmu yang sama sekarang saya pakai untuk usaha kecil.</p>
+    </div>
+    <div class="big reveal">
+      <div><b>12 tahun</b><span>mengatur iklan brand terkenal</span></div>
+      <div><b>±Rp100 M</b><span>uang iklan yang diatur tiap tahun</span></div>
+      <div class="brands"><span>Bodrex</span><span>Hemaviton</span><span>Oskadon</span><span>Total Care</span><span>NEO Rheumacyl</span><span>My Baby</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Tanya dulu, gratis. Baru putuskan.</h2>
+      <p>Ngobrol 30 menit lewat WhatsApp. Kalau usaha Anda belum perlu iklan, saya bilang terus terang.</p>
+      <a class="btn btn-wa" id="finalWa" href="#" target="_blank" rel="noopener">Chat WhatsApp sekarang</a>
+    </div>
+  </div>
+</section>
+
+<footer>Laris Media · Jakarta · WhatsApp 0856-9735-4558</footer>
+<a class="float" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#03200E" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+</a>
+<script>
+(function(){
+var PHONE='6285697354558';
+function wa(t){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);}
+var basic='Halo Laris Media, saya mau tanya soal iklan untuk usaha saya.';
+['navWa','heroWa','finalWa','floatWa'].forEach(function(id){document.getElementById(id).href=wa(basic);});
+function rp(n){return 'Rp'+(Math.round(n/1000)*1000).toLocaleString('id-ID');}
+var C={meta:['Iklan Facebook & Instagram','#5B8CFF','Muncul di beranda orang yang cocok dengan usaha Anda'],
+ tiktok:['Iklan TikTok','#22E3C4','Video pendek Anda ditonton banyak orang baru'],
+ shopee:['Iklan Shopee','#FF7A3D','Produk Anda muncul paling atas saat orang mencari'],
+ kol:['Kerja sama dengan selebgram kecil','#FFC94A','Orang yang dipercaya pengikutnya ikut merekomendasikan']};
+var GOALS={
+ laku:{mix:[['meta',.45],['shopee',.30],['tiktok',.25]],label:'cepat ada yang beli',
+  kpi:['Berapa orang yang chat ke WhatsApp','Berapa yang akhirnya membeli','Uang iklan yang keluar untuk 1 pembeli'],
+  weeks:['Pasang 2–3 versi iklan dengan budget kecil','Lihat iklan mana yang paling banyak mendatangkan chat','Pindahkan uang ke iklan yang paling berhasil','Hitung hasilnya, putuskan bulan depan']},
+ kenal:{mix:[['tiktok',.45],['meta',.35],['kol',.20]],label:'usaha makin dikenal',
+  kpi:['Berapa banyak orang yang melihat iklan','Pengikut baru di Instagram/TikTok','Orang yang mulai bertanya atau mencari nama usaha Anda'],
+  weeks:['Tayangkan video pendek ke banyak orang','Kerja sama dengan 2–3 selebgram kecil','Tampilkan iklan lagi ke orang yang sudah menonton','Hitung hasilnya, putuskan bulan depan']},
+ toko:{mix:[['shopee',.55],['meta',.25],['tiktok',.20]],label:'toko Shopee ramai',
+  kpi:['Berapa orang yang mampir ke toko','Berapa pesanan masuk','Ulasan dan bintang baru'],
+  weeks:['Rapikan foto produk dan deskripsi toko','Nyalakan iklan Shopee untuk produk andalan','Arahkan orang dari Instagram dan TikTok ke toko','Hitung hasilnya, putuskan bulan depan']}
+};
+var TYPES={kuliner:['makanan & minuman','Lapar sore-sore? [Nama menu] hangat, diantar ke rumah dalam 30 menit. Pesan sekarang lewat WhatsApp.'],
+ fashion:['pakaian','Baju kerja yang tetap nyaman dipakai seharian. Stok [warna] tinggal sedikit, cek ukuranmu sekarang.'],
+ kecantikan:['produk kecantikan','Kulit lebih cerah dengan pemakaian rutin. Sudah terdaftar BPOM. Tanya dulu gratis sebelum beli.'],
+ bayi:['perlengkapan bayi','Bayi tidur lebih nyenyak, Bunda lebih tenang. Hangatnya pas untuk kulit si kecil.'],
+ jasa:['jasa','Tidak sempat mengurusnya sendiri? Kami datang, kerjakan, beres hari itu juga. Cek jadwal kosong minggu ini.']};
+var AREA={kota:'sekitar kota Anda',jabo:'Jabodetabek',nasional:'seluruh Indonesia'};
+var st={type:'kuliner',goal:'laku',area:'kota'},slider=document.getElementById('budget');
+function render(){
+  var b=+slider.value;document.getElementById('moneyOut').textContent=rp(b);
+  var g=GOALS[st.goal],mix=g.mix.map(function(m){return m.slice();}),note='';
+  if(st.type==='bayi'&&st.goal!=='toko'){mix[0][1]-=.05;mix[1][1]-=.05;mix[2]=['kol',mix[2][1]+.10];}
+  if(b<1000000){mix=[[mix[0][0],1]];note=' Uangnya masih kecil, jadi fokus di satu tempat saja supaya hasilnya kelihatan.';}
+  else if(b<2000000){var d=mix.pop();mix[0][1]+=d[1];note=' Uang segini cukup untuk dua tempat iklan.';}
+  document.getElementById('pTitle').textContent='Saran untuk usaha '+TYPES[st.type][0];
+  document.getElementById('pSub').textContent='Uang iklan '+rp(b)+' per bulan, supaya '+g.label+', untuk pembeli di '+AREA[st.area]+'.'+note;
+  document.getElementById('alloc').innerHTML=mix.map(function(m){var c=C[m[0]];return '<div><div class="a-top"><span>'+c[0]+'</span><span>'+rp(b*m[1])+'</span></div><div class="meter"><i style="width:'+Math.round(m[1]*100)+'%;background:'+c[1]+'"></i></div><p class="a-note">'+c[2]+'</p></div>';}).join('');
+  document.getElementById('weeks').innerHTML=g.weeks.map(function(w,i){return '<li><b>Minggu '+(i+1)+'</b><span>'+w+'</span></li>';}).join('');
+  document.getElementById('adCopy').textContent='"'+TYPES[st.type][1]+'"';
+  document.getElementById('kpi').innerHTML=g.kpi.map(function(k){return '<li>'+k+'</li>';}).join('');
+  document.getElementById('planWa').href=wa('Halo Laris Media, saya sudah coba hitung budget iklan di website Bapak.\n\nSaya jualan: '+TYPES[st.type][0]+'\nUang iklan: '+rp(b)+' per bulan\nYang saya inginkan: '+g.label+'\nPembeli saya di: '+AREA[st.area]+'\n\nMohon dibantu jelaskan langkah berikutnya.');
+}
+slider.addEventListener('input',render);
+document.querySelectorAll('.chips').forEach(function(grp){grp.addEventListener('click',function(e){var btn=e.target.closest('button');if(!btn)return;st[grp.dataset.key]=btn.dataset.v;grp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===btn);});render();});});
+render();
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});}else els.forEach(function(el){el.classList.add('in');});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var hero=document.querySelector('.hero3d'),cv=document.getElementById('three');
+var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+function no3d(){hero.classList.add('no3d');cv.style.display='none';}
+if(!window.THREE){no3d();return;}
+var renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){no3d();return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);
+camera.position.set(0,0,11);
+scene.add(new THREE.AmbientLight(0x8899ff,.55));
+var key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,6,8);scene.add(key);
+var rim=new THREE.PointLight(0x22E3C4,1.6,30);rim.position.set(-5,-2,4);scene.add(rim);
+var warm=new THREE.PointLight(0xFFC94A,1.2,30);warm.position.set(5,-3,3);scene.add(warm);
+
+var group=new THREE.Group();scene.add(group);
+/* phone body: rounded rect extrude */
+function rr(w,h,r){var s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+var body=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(2.5,5.1,.42),{depth:.28,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:16}),
+ new THREE.MeshStandardMaterial({color:0x1b2236,metalness:.7,roughness:.28}));
+body.position.z=-.17;group.add(body);
+/* screen canvas texture */
+var sc=document.createElement('canvas');sc.width=460;sc.height=960;var g=sc.getContext('2d');
+var tex=new THREE.CanvasTexture(sc);tex.anisotropy=4;
+var screen=new THREE.Mesh(new THREE.ShapeGeometry(rr(2.34,4.94,.36)),new THREE.MeshBasicMaterial({map:tex}));
+screen.position.z=.18;group.add(screen);
+/* map uvs for shape geometry */
+(function(){var p=screen.geometry.attributes.position,uv=[];for(var i=0;i<p.count;i++){uv.push((p.getX(i)+1.17)/2.34,(p.getY(i)+2.47)/4.94);}screen.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));})();
+var msgs=[['in','Kak, masih ada? Saya lihat dari iklan'],['out','Masih ada Kak 😊 Mau berapa?'],['in','Pesan 3 ya, kirim ke Bekasi'],['in','Sudah saya transfer 🙏'],['in','Kak, besok bisa pesan lagi?'],['out','Bisa Kak, siap 👍']];
+function bubble(x,y,w,text,out){g.fillStyle=out?'#1E6B4A':'#1C2440';var h=70,r=20;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();g.fillStyle='#fff';g.font='500 22px Manrope, sans-serif';g.fillText(text,x+18,y+43,w-30);}
+function drawScreen(n){
+ g.fillStyle='#070B14';g.fillRect(0,0,460,960);
+ g.fillStyle='#0F2A22';g.fillRect(0,0,460,150);
+ g.fillStyle='#25D366';g.beginPath();g.arc(56,100,26,0,7);g.fill();
+ g.fillStyle='#fff';g.font='700 26px Manrope, sans-serif';g.fillText('Dapur Bu Rina',96,96);
+ g.fillStyle='#8fe3b0';g.font='500 19px Manrope, sans-serif';g.fillText('online',96,124);
+ var y=180;for(var i=0;i<Math.min(n,msgs.length);i++){var m=msgs[i],out=m[0]==='out',w=330;bubble(out?460-24-w:24,y,w,m[1],out);y+=92;}
+ if(n>=4){g.fillStyle='#25D366';var bx=24,by=830,bw=412,bh=92;g.beginPath();g.moveTo(bx+24,by);g.arcTo(bx+bw,by,bx+bw,by+bh,24);g.arcTo(bx+bw,by+bh,bx,by+bh,24);g.arcTo(bx,by+bh,bx,by,24);g.arcTo(bx,by,bx+bw,by,24);g.fill();
+  g.fillStyle='#03200E';g.font='800 25px Manrope, sans-serif';g.fillText('+12 chat baru dari iklan hari ini',48,886);}
+ tex.needsUpdate=true;}
+drawScreen(0);
+/* coins */
+var coinGeo=new THREE.CylinderGeometry(.24,.24,.06,40);
+var coinMat=new THREE.MeshStandardMaterial({color:0xFFC94A,metalness:.85,roughness:.25,emissive:0x3a2600,emissiveIntensity:.4});
+var coins=[];for(var i=0;i<16;i++){var c=new THREE.Mesh(coinGeo,coinMat);c.userData={a:Math.random()*Math.PI*2,r:1.9+Math.random()*1.3,y:(Math.random()-.5)*5,sp:.25+Math.random()*.35,ph:Math.random(),spin:Math.random()*2+1};scene.add(c);coins.push(c);}
+/* channel chips: small glowing spheres */
+var chips=[0x5B8CFF,0x22E3C4,0xFF7A3D].map(function(col,i){var m=new THREE.Mesh(new THREE.SphereGeometry(.16,24,24),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.8}));m.userData={o:i*2.1};scene.add(m);return m;});
+
+var W=0,H=0,isMobile=false;
+function resize(){W=hero.clientWidth;H=hero.clientHeight;isMobile=W<900;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+ var gx=isMobile?0:3.1, gy=isMobile?1.75:0, s=isMobile?.48:1;group.position.set(gx,gy,0);group.scale.setScalar(s);}
+window.addEventListener('resize',resize);resize();
+var tx=0,ty=0,cx=0,cy=0;
+function point(x,y){tx=(x/W-.5)*2;ty=(y/H-.5)*2;}
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();point(e.clientX-r.left,e.clientY-r.top);});
+hero.addEventListener('touchmove',function(e){var t=e.touches[0],r=hero.getBoundingClientRect();point(t.clientX-r.left,t.clientY-r.top);},{passive:true});
+var t0=performance.now(),shown=-1,visible=true,running=false;
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!mq.matches)loop();}).observe(hero);
+function render(t){
+ var s=(t-t0)/1000;
+ var n=Math.floor((s%12)/1.3);if(n!==shown){shown=n;drawScreen(n);}
+ cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+ group.rotation.y=-.35+cx*.45+Math.sin(s*.6)*.06;group.rotation.x=.08+cy*.25;group.position.y+=((isMobile?1.75:0)+Math.sin(s*1.1)*.12-group.position.y)*.1;
+ coins.forEach(function(c){var u=c.userData,k=((s*u.sp*.25+u.ph)%1);var rr2=u.r*(1-k*.85);var a=u.a+s*u.sp;
+  c.position.set(group.position.x+Math.cos(a)*rr2*group.scale.x,group.position.y+u.y*(1-k)*group.scale.x,Math.sin(a)*rr2*.6);
+  c.rotation.x=s*u.spin;c.rotation.z=s*u.spin*.7;var sc2=(k>.9?(1-k)*10:1)*group.scale.x;c.scale.setScalar(Math.max(sc2,.001));});
+ chips.forEach(function(m,i){var a=s*.7+m.userData.o;m.scale.setScalar(group.scale.x);m.position.set(group.position.x+Math.cos(a)*1.9*group.scale.x,group.position.y+Math.sin(a*1.3)*2.6*group.scale.x,Math.sin(a)*1.2);});
+ renderer.render(scene,camera);}
+function loop(){if(running)return;running=true;(function f(t){if(!visible||mq.matches){running=false;return;}render(t);requestAnimationFrame(f);})(performance.now());}
+if(mq.matches){drawScreen(4);render(t0+5200);}else loop();
+if(mq.addEventListener)mq.addEventListener('change',function(){if(!mq.matches)loop();else{drawScreen(4);render(performance.now());}});
+window.__render3d=function(ms){render(t0+ms);};
+})();
+</script>
+<script>
+(function(){
+var story=document.getElementById('cerita'),ch=[].slice.call(document.querySelectorAll('.chapter')),sc=[].slice.call(document.querySelectorAll('.sp-scr')),fill=document.getElementById('storyFill'),sp=document.querySelector('.sp'),cur=-1;
+function upd(){var r=story.getBoundingClientRect(),total=story.offsetHeight-window.innerHeight;var p=Math.min(1,Math.max(0,-r.top/total));fill.style.width=(p*100)+'%';
+ var i=Math.min(3,Math.floor(p*4));if(i!==cur){cur=i;ch.forEach(function(c,k){c.classList.toggle('on',k===i);});sc.forEach(function(c,k){c.classList.toggle('on',k===i);});}
+ if(window.innerWidth>900)sp.style.transform='rotateY('+(-12+p*24)+'deg) rotateX(4deg)';}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
+</script>
+
+</body>
+</html>
